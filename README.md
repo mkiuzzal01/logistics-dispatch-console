@@ -92,19 +92,6 @@ npm test
 npm run build
 ```
 
----
-
-## Deploying to Vercel
-
-This repository is pre-configured for Vercel SPA hosting via [`vercel.json`](./vercel.json), which rewrites all routes (`/login`, `/admin`, `/workspace`) to `index.html`.
-
-1. Push the repository to GitHub.
-2. Import the project in [Vercel](https://vercel.com/new) (Framework Preset: **Vite**).
-3. Add all environment variables from `.env.example` (`VITE_FIREBASE_*`, `VITE_ADMIN_*`, `VITE_DRIVER_*`) in **Project Settings → Environment Variables**.
-4. Deploy — or deploy directly via Vercel CLI:
-
-```bash
-vercel --prod
 ```
 
 ---
