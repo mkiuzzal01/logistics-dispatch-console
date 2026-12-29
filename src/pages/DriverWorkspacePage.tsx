@@ -18,6 +18,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import { EmptyStatePanel } from '../components/common/EmptyStatePanel';
 import { AppLayout } from '../components/layout/AppLayout';
 import { DriverKpiCards } from '../components/workspace/DriverKpiCards';
+import { DriverRouteChart } from '../components/workspace/DriverRouteChart';
 import { FailureReasonDialog } from '../components/workspace/FailureReasonDialog';
 import { SortableStopCard } from '../components/workspace/SortableStopCard';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
@@ -123,6 +124,8 @@ export function DriverWorkspacePage() {
         )}
 
         <DriverKpiCards kpis={kpis} />
+
+        <DriverRouteChart stops={assignedStops} kpis={kpis} />
 
         <Box>
           <Stack

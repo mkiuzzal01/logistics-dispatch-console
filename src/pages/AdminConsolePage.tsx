@@ -8,6 +8,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { AdminAnalyticsCharts } from '../components/admin/AdminAnalyticsCharts';
 import { AdminKpiCards } from '../components/admin/AdminKpiCards';
 import { DispatchBoard } from '../components/admin/DispatchBoard';
 import { MasterShipmentTable } from '../components/admin/MasterShipmentTable';
@@ -15,6 +16,7 @@ import { ShipmentTableToolbar } from '../components/admin/ShipmentTableToolbar';
 import { AppLayout } from '../components/layout/AppLayout';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
+  selectAdminChartData,
   selectAdminMisKpis,
   selectAllShipments,
   selectAssignedDriverShipments,
@@ -44,6 +46,7 @@ export function AdminConsolePage() {
   const { loading, error, seeded } = useAppSelector(selectShipmentsMeta);
   const allShipments = useAppSelector(selectAllShipments);
   const misKpis = useAppSelector(selectAdminMisKpis);
+  const chartData = useAppSelector(selectAdminChartData);
   const unassignedShipments = useAppSelector(selectUnassignedShipments);
   const assignedShipments = useAppSelector(selectAssignedDriverShipments);
   const filteredShipments = useAppSelector(selectFilteredShipments);
@@ -119,6 +122,16 @@ export function AdminConsolePage() {
         ) : (
           <>
             <AdminKpiCards kpis={misKpis} />
+
+            <AdminAnalyticsCharts
+              chartData={chartData}
+              activeStatus={filters.status}
+              activePriority={filters.priority}
+              activeCity={filters.city}
+              onSelectStatus={(val) => dispatch(setStatusFilter(val))}
+              onSelectPriority={(val) => dispatch(setPriorityFilter(val))}
+              onSelectCity={(val) => dispatch(setCityFilter(val))}
+            />
 
             <DispatchBoard
               unassignedShipments={unassignedShipments}

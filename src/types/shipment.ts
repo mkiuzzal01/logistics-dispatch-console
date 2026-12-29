@@ -85,3 +85,28 @@ export interface AdminMisKpis {
   collectedCodValue: number;
   pendingCodValue: number;
 }
+
+export interface PriorityBreakdownPoint {
+  priority: ShipmentPriority;
+  count: number;
+  codTotal: number;
+  unassignedCount: number;
+  dispatchedCount: number;
+}
+
+export interface CityVolumePoint {
+  city: string;
+  count: number;
+  codTotal: number;
+}
+
+export interface AdminChartData {
+  statusSlices: Array<{
+    id: ShipmentStatus;
+    label: ShipmentStatus;
+    value: number;
+    color: string;
+  }>;
+  priorityBreakdown: PriorityBreakdownPoint[];
+  topCities: CityVolumePoint[];
+}

@@ -1,6 +1,15 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type { RootState } from '../index';
-import type { AdminMisKpis, DriverKpis, Shipment } from '../../types/shipment';
+import type {
+  AdminChartData,
+  AdminMisKpis,
+  CityVolumePoint,
+  DriverKpis,
+  PriorityBreakdownPoint,
+  Shipment,
+  ShipmentPriority,
+  ShipmentStatus,
+} from '../../types/shipment';
 import { shipmentsAdapter } from '../slices/shipmentsSlice';
 
 const baseSelectors = shipmentsAdapter.getSelectors<RootState>(
@@ -147,6 +156,92 @@ export const selectAdminMisKpis = createSelector(
       totalCodValue: Number(totalCodValue.toFixed(2)),
       collectedCodValue: Number(collectedCodValue.toFixed(2)),
       pendingCodValue: Number(pendingCodValue.toFixed(2)),
+    };
+  },
+);
+
+const STATUS_CHART_ORDER: Array<{ status: ShipmentStatus; color: string }> = [
+  { status: 'Unassigned', color: '#94A3B8' },
+  { status: 'Out for Delivery', color: '#0284C7' },
+  { status: 'Delivered', color: '#16A34A' },
+  { status: 'Failed', color: '#DC2626' },
+];
+
+const PRIORITY_CHART_ORDER: ShipmentPriority[] = [
+  'Express',
+  'Fragile',
+  'Standard',
+];
+
+export const selectAdminChartData = createSelector(
+  [selectAllShipments],
+  (shipments): AdminChartData => {
+    const statusCount = new Map<ShipmentStatus, number>();
+    const priorityMap = new Map<ShipmentPriority, PriorityBreakdownPoint>();
+    const cityMap = new Map<string, CityVolumePoint>();
+
+    for (const p of PRIORITY_CHART_ORDER) {
+      priorityMap.set(p, {
+        priority: p,
+        count: 0,
+        codTotal: 0,
+        unassignedCount: 0,
+        dispatchedCount: 0,
+      });
+    }
+
+    for (const shipment of shipments) {
+      statusCount.set(
+        shipment.status,
+        (statusCount.get(shipment.status) ?? 0) + 1,
+      );
+
+      const priorityEntry = priorityMap.get(shipment.priority);
+      if (priorityEntry) {
+        priorityEntry.count += 1;
+        priorityEntry.codTotal = Number(
+          (priorityEntry.codTotal + shipment.codAmount).toFixed(2),
+        );
+        if (shipment.status === 'Unassigned') {
+          priorityEntry.unassignedCount += 1;
+        } else {
+          priorityEntry.dispatchedCount += 1;
+        }
+      }
+
+      const city = shipment.recipient.address.city || 'Unknown';
+      const cityEntry = cityMap.get(city) ?? { city, count: 0, codTotal: 0 };
+      cityEntry.count += 1;
+      cityEntry.codTotal = Number(
+        (cityEntry.codTotal + shipment.codAmount).toFixed(2),
+      );
+      cityMap.set(city, cityEntry);
+    }
+
+    const statusSlices = STATUS_CHART_ORDER.map(({ status, color }) => ({
+      id: status,
+      label: status,
+      value: statusCount.get(status) ?? 0,
+      color,
+    }));
+
+    const priorityBreakdown = PRIORITY_CHART_ORDER.map(
+      (priority) => priorityMap.get(priority)!,
+    );
+
+    const topCities = Array.from(cityMap.values())
+      .sort((a, b) => {
+        if (b.count !== a.count) {
+          return b.count - a.count;
+        }
+        return b.codTotal - a.codTotal;
+      })
+      .slice(0, 6);
+
+    return {
+      statusSlices,
+      priorityBreakdown,
+      topCities,
     };
   },
 );
