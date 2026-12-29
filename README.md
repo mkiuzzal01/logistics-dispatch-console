@@ -93,12 +93,8 @@ npm run build
 ```
 
 ```
-
----
-
 ## Project Structure
 
-```text
 src/
 ├── components/
 │   ├── admin/         # Split-screen DispatchBoard, Toolbar, MasterShipmentTable
