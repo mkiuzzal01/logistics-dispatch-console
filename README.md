@@ -6,8 +6,8 @@ A single-page React + TypeScript + Material UI last-mile logistics console conne
 
 - **Strict 3-Route RBAC Architecture**
   - `/login` — Firebase Email/Password sign-in with field validation, error feedback, loading indicators, and one-click **Fill Demo Credentials** helpers for both roles.
-  - `/admin` — **Dispatch Manager MIS Console** (Admin only): executive MIS KPI overview (`Total Manifest Volume`, `Active Out for Delivery`, `Delivery SLA Completion`, `Portfolio COD Value`), split-screen drag-and-drop assignment board (`Unassigned Shipments Pool` ↔ `Active Driver Queue`), and a 10-column Master Shipment Table with sticky left/right columns, text truncation with `Tooltip`s, parcel `Popover` previews, expandable nested manifest rows, status breakdown chips, search/multi-filters, and inline Priority/Status editing.
-  - `/workspace` — **Delivery Driver Workspace** (Normal User only): live memoized KPI cards (`Assigned Stops`, `Completed Deliveries`, `Remaining COD Cash`), vertical drag-and-drop route sequencing, expandable parcel manifest tables, and delivery execution actions (`Deliver` / `Fail` with required failure note dialog).
+  - `/admin` — **Dispatch Manager MIS Console** (Admin only): executive MIS KPI overview, interactive `@mui/x-charts` analytics (`Shipment Lifecycle Split`, `Priority Queue Backlog`, `Top Cities by COD Exposure`) with click-to-filter integration, split-screen drag-and-drop assignment board (`Unassigned Shipments Pool` ↔ `Active Driver Queue`), and a 10-column Master Shipment Table with sticky left/right columns, text truncation with `Tooltip`s, parcel `Popover` previews, expandable nested manifest rows, status breakdown chips, search/multi-filters, and inline Priority/Status editing.
+  - `/workspace` — **Delivery Driver Workspace** (Normal User only): live memoized KPI cards (`Assigned Stops`, `Completed Deliveries`, `Remaining COD Cash`), route progress & per-stop COD breakdown charts, vertical drag-and-drop route sequencing, expandable parcel manifest tables, and delivery execution actions (`Deliver` / `Fail` with required failure note dialog).
 - **Live Cross-Role Synchronization**
   - Normalized Redux Toolkit store (`createEntityAdapter`) hydrated from DummyJSON (`/users?limit=25` + `/carts?limit=20`) when empty, persisted to `localStorage`, and synchronized across tabs and role switches.
 
@@ -16,7 +16,7 @@ A single-page React + TypeScript + Material UI last-mile logistics console conne
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite
-- **UI Library:** Material UI (`@mui/material`, `@mui/icons-material`)
+- **UI Library:** Material UI (`@mui/material`, `@mui/icons-material`, `@mui/x-charts`)
 - **State Management:** Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
 - **Authentication:** Firebase Authentication (`firebase/auth`)
 - **Drag & Drop:** `@dnd-kit/core`, `@dnd-kit/sortable`
@@ -43,7 +43,7 @@ Create these two **Email/Password** users in your Firebase project (or configure
 ### 1. Clone and install dependencies
 
 ```bash
-git clone <your-public-repo-url>
+git clone https://github.com/mkiuzzal01/logistics-dispatch-console.git
 cd "logistics-dispatch-console"
 npm install
 ```
@@ -92,15 +92,15 @@ npm test
 npm run build
 ```
 
-```
 ## Project Structure
 
+```text
 src/
 ├── components/
-│   ├── admin/         # Split-screen DispatchBoard, Toolbar, MasterShipmentTable
-│   ├── common/        # Reusable StatusChip, PriorityChip, ManifestDetailsTable
+│   ├── admin/         # AdminKpiCards, AdminAnalyticsCharts, DispatchBoard, Toolbar, MasterShipmentTable
+│   ├── common/        # KpiStatCard, ChartCard, EmptyStatePanel, StatusChip, ManifestDetailsTable
 │   ├── layout/        # Shared AppLayout with role-aware AppBar & Logout
-│   └── workspace/     # DriverKpiCards, SortableStopCard, FailureReasonDialog
+│   └── workspace/     # DriverKpiCards, DriverRouteChart, SortableStopCard, FailureReasonDialog
 ├── config/            # Typed env & RBAC email mapping helpers
 ├── pages/             # LoginPage, AdminConsolePage, DriverWorkspacePage
 ├── routes/            # Strict URL route guards (RequireRole, RedirectIfAuthenticated)

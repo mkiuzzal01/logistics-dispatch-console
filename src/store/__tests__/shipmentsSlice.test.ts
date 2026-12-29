@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createAppStore } from '../index';
 import {
+  selectAdminChartData,
   selectAdminMisKpis,
   selectAssignedDriverShipments,
   selectAvailableCities,
@@ -313,5 +314,49 @@ describe('shipmentsSlice and memoized selectors', () => {
       collectedCodValue: 200,
       pendingCodValue: 0,
     });
+  });
+
+  it('aggregates chart data for status slices, priority backlog, and top cities', () => {
+    const store = setupHydratedStore();
+    const chartData = selectAdminChartData(store.getState());
+
+    expect(
+      chartData.statusSlices.map((slice) => [slice.id, slice.value]),
+    ).toEqual([
+      ['Unassigned', 1],
+      ['Out for Delivery', 2],
+      ['Delivered', 0],
+      ['Failed', 0],
+    ]);
+
+    expect(chartData.priorityBreakdown).toEqual([
+      {
+        priority: 'Express',
+        count: 1,
+        codTotal: 200,
+        unassignedCount: 0,
+        dispatchedCount: 1,
+      },
+      {
+        priority: 'Fragile',
+        count: 1,
+        codTotal: 95,
+        unassignedCount: 1,
+        dispatchedCount: 0,
+      },
+      {
+        priority: 'Standard',
+        count: 1,
+        codTotal: 150,
+        unassignedCount: 0,
+        dispatchedCount: 1,
+      },
+    ]);
+
+    expect(chartData.topCities).toEqual([
+      { city: 'Springfield', count: 1, codTotal: 200 },
+      { city: 'Austin', count: 1, codTotal: 150 },
+      { city: 'Chicago', count: 1, codTotal: 95 },
+    ]);
   });
 });
