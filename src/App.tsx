@@ -48,10 +48,12 @@ export function App() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
+    // Seed DummyJSON shipments once when Redux/localStorage is empty.
     void dispatch(seedShipments());
 
     const unsubscribe = subscribeToAuthChanges((authUser) => {
       dispatch(setAuthSession(authUser));
+      // Bind pre-assigned stops to the signed-in driver's Firebase UID.
       if (authUser && resolveRoleFromEmail(authUser.email) === 'user') {
         dispatch(reconcileDriverOwnership({ uid: authUser.uid }));
       }

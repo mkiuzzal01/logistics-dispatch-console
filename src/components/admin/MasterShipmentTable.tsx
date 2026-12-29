@@ -486,6 +486,7 @@ export function MasterShipmentTable({
                       }}
                     >
                       <Collapse in={isExpanded} timeout="auto" unmountOnExit>
+                        {/* Pin expanded manifest to left viewport edge during horizontal table scroll. */}
                         <Box
                           sx={{
                             position: 'sticky',

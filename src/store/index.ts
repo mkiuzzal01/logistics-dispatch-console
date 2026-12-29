@@ -31,6 +31,7 @@ export type AppDispatch = typeof store.dispatch;
 const shipmentsSelectors = shipmentsAdapter.getSelectors();
 let lastPersistedSync: string | null = store.getState().shipments.lastSyncedAt;
 
+// Persist shipment changes to localStorage only when sync timestamp advances.
 store.subscribe(() => {
   const { shipments } = store.getState();
   if (!shipments.seeded || shipments.lastSyncedAt === lastPersistedSync) {
@@ -45,6 +46,7 @@ store.subscribe(() => {
   });
 });
 
+// Sync shipment updates across browser tabs via storage events.
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
     if (event.key !== SHIPMENTS_STORAGE_KEY) {

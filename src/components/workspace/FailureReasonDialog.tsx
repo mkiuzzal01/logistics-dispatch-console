@@ -137,6 +137,7 @@ export function FailureReasonDialog({
       aria-labelledby="failure-dialog-title"
     >
       {shipment && (
+        // Key by shipment.id so note/error state resets cleanly per selected stop.
         <FailureReasonForm
           key={shipment.id}
           shipment={shipment}

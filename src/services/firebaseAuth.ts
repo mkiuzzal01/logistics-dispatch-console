@@ -14,6 +14,7 @@ import type { AuthUser } from '../types/shipment';
 let cachedApp: FirebaseApp | null = null;
 let cachedAuth: Auth | null = null;
 
+// Lazily initialize Firebase Auth only when valid env credentials are configured.
 export function getFirebaseAuth(): Auth | null {
   if (!isFirebaseConfigured) {
     return null;

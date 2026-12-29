@@ -40,6 +40,7 @@ export function RequireRole({ allowedRole }: RequireRoleProps) {
   const location = useLocation();
   const { user, role, initializing } = useAppSelector((state) => state.auth);
 
+  // Hold rendering until Firebase resolves the persisted session to prevent /login flicker.
   if (initializing) {
     return <AuthLoadingScreen />;
   }

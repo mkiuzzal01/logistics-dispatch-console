@@ -70,6 +70,7 @@ function getOrderedAssignedIds(state: ShipmentsState): string[] {
     .map((item) => item.id);
 }
 
+// Maintain contiguous 1-based routeOrder indices after DnD or unassignment.
 function normalizeRouteOrders(state: ShipmentsState, orderedIds: string[]): void {
   orderedIds.forEach((id, index) => {
     const entity = state.entities[id];
@@ -104,6 +105,7 @@ export const seedShipments = createAsyncThunk<
     }
   },
   {
+    // Avoid re-fetching DummyJSON when state is already hydrated from localStorage.
     condition: (force, { getState }) => {
       if (force) {
         return true;
@@ -121,6 +123,7 @@ const shipmentsSlice = createSlice({
   name: 'shipments',
   initialState: createInitialState,
   reducers: {
+    // Reassign default demo driver stops to the logged-in driver's Firebase UID.
     reconcileDriverOwnership(state, action: PayloadAction<{ uid: string }>) {
       const nextDriverId = action.payload.uid;
       const previousDriverId = state.activeDriverId;

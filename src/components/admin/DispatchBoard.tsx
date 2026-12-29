@@ -53,6 +53,7 @@ interface DispatchBoardProps {
   onReorderQueue: (activeId: string, overId: string) => void;
 }
 
+// Prefer pointer containment over rect overlap for scrollable drop containers.
 const boardCollisionDetection: CollisionDetection = (args) => {
   const pointerCollisions = pointerWithin(args);
   if (pointerCollisions.length > 0) {
