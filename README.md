@@ -44,7 +44,7 @@ Create these two **Email/Password** users in your Firebase project (or configure
 
 ```bash
 git clone <your-public-repo-url>
-cd "Abss Tech"
+cd "logistics-dispatch-console"
 npm install
 ```
 
